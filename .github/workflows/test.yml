@@ -24,6 +24,8 @@ jobs:
         run: brew style --cask local/lumen-test/lumen
       - name: Audit (informational; official-tap rules such as notarization do not apply here)
         continue-on-error: true
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: brew audit --cask --online local/lumen-test/lumen
       - name: Install
         run: brew install --cask local/lumen-test/lumen
