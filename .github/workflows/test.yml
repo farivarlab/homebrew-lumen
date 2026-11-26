@@ -1,0 +1,39 @@
+# Installs the cask on Apple Silicon and Intel runners and checks the installed app.
+name: Test cask
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  install:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          brew tap-new --no-git local/lumen-test
+          mkdir -p "$(brew --repository)/Library/Taps/local/homebrew-lumen-test/Casks"
+          cp Casks/lumen.rb "$(brew --repository)/Library/Taps/local/homebrew-lumen-test/Casks/lumen.rb"
+      - name: Style
+        run: brew style --cask local/lumen-test/lumen
+      - name: Audit (informational; official-tap rules such as notarization do not apply here)
+        continue-on-error: true
+        run: brew audit --cask --online local/lumen-test/lumen
+      - name: Install
+        run: brew install --cask local/lumen-test/lumen
+      - name: Check the installed app
+        run: |
+          version=$(defaults read /Applications/Lumen.app/Contents/Info.plist CFBundleShortVersionString)
+          expected=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/lumen.rb)
+          echo "installed $version, cask $expected"
+          test "$version" = "$expected"
+          codesign --verify --deep --strict /Applications/Lumen.app
+          file /Applications/Lumen.app/Contents/MacOS/Lumen
+      - name: Uninstall
+        run: brew uninstall --cask --zap local/lumen-test/lumen
