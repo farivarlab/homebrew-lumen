@@ -1,9 +1,9 @@
 cask "lumen" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.2"
-  sha256 arm:   "6631da708b6ed0179671ccb477813c9010326d1c97ca74dff761abfcaa3311e9",
-         intel: "1835aa92f470683aca3e5682bc05d6cbe91713b8c95464131dc127955048c4fe"
+  version "0.4.3"
+  sha256 arm:   "ee56df0df67ce053182dcaeff78b4758ef8db67a9a1f759eb57b8b1c1613b8b9",
+         intel: "c843282b91c79f3b5e07c456c559ae1967b2d8d6399cf542cc7ce2f87e746803"
 
   url "https://github.com/farivarlab/DICOM_Viewer/releases/download/v#{version}/Lumen-#{version}-macos-#{arch}.zip"
   name "Lumen DICOM Viewer"
