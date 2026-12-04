@@ -17,25 +17,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Tap this checkout
         run: |
-          brew tap-new --no-git local/lumen-test
-          mkdir -p "$(brew --repository)/Library/Taps/local/homebrew-lumen-test/Casks"
-          cp Casks/lumen.rb "$(brew --repository)/Library/Taps/local/homebrew-lumen-test/Casks/lumen.rb"
+          brew tap-new --no-git local/nyxel-test
+          mkdir -p "$(brew --repository)/Library/Taps/local/homebrew-nyxel-test/Casks"
+          cp Casks/nyxel.rb "$(brew --repository)/Library/Taps/local/homebrew-nyxel-test/Casks/nyxel.rb"
       - name: Style
-        run: brew style --cask local/lumen-test/lumen
+        run: brew style --cask local/nyxel-test/nyxel
       - name: Audit (informational; official-tap rules such as notarization do not apply here)
         continue-on-error: true
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-        run: brew audit --cask --online local/lumen-test/lumen
+        run: brew audit --cask --online local/nyxel-test/nyxel
       - name: Install
-        run: brew install --cask local/lumen-test/lumen
+        run: brew install --cask local/nyxel-test/nyxel
       - name: Check the installed app
         run: |
-          version=$(defaults read /Applications/Lumen.app/Contents/Info.plist CFBundleShortVersionString)
-          expected=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/lumen.rb)
+          version=$(defaults read /Applications/Nyxel.app/Contents/Info.plist CFBundleShortVersionString)
+          expected=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/nyxel.rb)
           echo "installed $version, cask $expected"
           test "$version" = "$expected"
-          codesign --verify --deep --strict /Applications/Lumen.app
-          file /Applications/Lumen.app/Contents/MacOS/Lumen
+          codesign --verify --deep --strict /Applications/Nyxel.app
+          file /Applications/Nyxel.app/Contents/MacOS/Nyxel
       - name: Uninstall
-        run: brew uninstall --cask --zap local/lumen-test/lumen
+        run: brew uninstall --cask --zap local/nyxel-test/nyxel
